@@ -1,43 +1,17 @@
-const cursor = document.getElementById('cursor')
-const trail = document.getElementById('cursorTrail')
-document.addEventListener('mousemove', e => {
-    cursor.style.left = e.clientX + 'px'
-    cursor.style.top = e.clientY + 'px'
-    setTimeout(() => { trail.style.left = e.clientX + 'px'; trail.style.top = e.clientY + 'px' }, 80)
-})
-
 // ── NAVBAR ──
 window.addEventListener('scroll', () => document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50))
 document.getElementById('hamburger').addEventListener('click', () => document.getElementById('navLinks').classList.toggle('open'))
 document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')))
-
-// ── COUNTERS ──
-let countersStarted = false
-function animateCounters() {
-    if (countersStarted) return
-    countersStarted = true
-    document.querySelectorAll('.counter').forEach(counter => {
-        const target = parseInt(counter.getAttribute('data-target'))
-        let current = 0
-        const step = target / 60
-        const timer = setInterval(() => {
-            current += step
-            if (current >= target) { counter.textContent = target + '+'; clearInterval(timer) }
-            else counter.textContent = Math.floor(current)
-        }, 30)
-    })
-}
 
 // ── SCROLL REVEAL ──
 const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('visible')
-            if (entry.target.classList.contains('stats-section')) animateCounters()
         }
     })
 }, { threshold: 0.1 })
-document.querySelectorAll('.reveal, .stats-section').forEach(el => observer.observe(el))
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el))
 
 // ── ARTWORK MODAL (lightbox for viewing a full-size piece) ──
 const artworkModal = document.getElementById('artworkModal')
