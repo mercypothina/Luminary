@@ -1,4 +1,3 @@
-
 async function loadStats() {
     try {
         const res = await fetch('/admin/stats')
@@ -48,17 +47,17 @@ async function deleteArtwork(id) {
     } catch (err) { alert('Delete failed!') }
 }
 
-// Upload artwork
-document.getElementById('artImage').addEventListener('change', e => {
-    const file = e.target.files[0]
-    document.getElementById('fileName').textContent = file ? `Selected: ${file.name}` : ''
-})
-
-// Show/hide custom category input
+// Show/hide the custom category box
 document.getElementById('artCategory').addEventListener('change', e => {
     const otherInput = document.getElementById('artCategoryOther')
     otherInput.style.display = e.target.value === 'others' ? 'block' : 'none'
     if (e.target.value !== 'others') otherInput.value = ''
+})
+
+// Upload artwork
+document.getElementById('artImage').addEventListener('change', e => {
+    const file = e.target.files[0]
+    document.getElementById('fileName').textContent = file ? `Selected: ${file.name}` : ''
 })
 
 document.getElementById('uploadBtn').addEventListener('click', async () => {
@@ -142,11 +141,14 @@ async function loadCommissions() {
 
 async function updateStatus(id, status) {
     try {
-        await fetch(`/commissions/${id}`, {
+        const res = await fetch(`/commissions/${id}`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ status })
         })
+        const result = await res.json()
+        if (!res.ok) { alert('Update failed: ' + (result.message || res.status)); return }
+        if (result.emailNote) alert(result.emailNote)
         loadCommissions()
         loadStats()
     } catch (err) { alert('Update failed!') }
