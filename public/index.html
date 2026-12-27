@@ -6,10 +6,9 @@
     <title>Luminary – Art by Mercy</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 </head>
 <body>
-    <div class="cursor" id="cursor"></div>
-    <div class="cursor-trail" id="cursorTrail"></div>
 
     <nav class="navbar" id="navbar">
         <div class="nav-logo">✦ Luminary</div>
@@ -43,14 +42,7 @@
         <div class="scroll-indicator"><span>Scroll</span><div class="scroll-line"></div></div>
     </section>
 
-    <section class="stats-section">
-        <div class="stat-item"><h3 class="counter" data-target="50">0</h3><p>Artworks Created</p></div>
-        <div class="stat-item"><h3 class="counter" data-target="30">0</h3><p>Happy Clients</p></div>
-        <div class="stat-item"><h3 class="counter" data-target="4">0</h3><p>Art Styles</p></div>
-        <div class="stat-item"><h3 class="counter" data-target="100">0</h3><p>% Passion</p></div>
-    </section>
-
-    <section class="gallery-section" id="gallery">
+        <section class="gallery-section" id="gallery">
         <div class="section-header">
             <span class="section-label">✦ My Work</span>
             <h2 class="section-title">Art Gallery</h2>
@@ -111,29 +103,42 @@
         <div class="commission-grid">
             <div class="commission-card">
                 <div class="commission-icon">✏️</div>
-                <h3>Pencil Portrait</h3>
-                <p>Hyperrealistic pencil sketch — single or couple portrait</p>
+                <h3>Simple Sketch</h3>
+                <p>Clean outline with light shading. Best for one person and a simple look.</p>
                 <div class="price">Starting ₹500</div>
-                <div class="details"><span>📅 3–5 days</span><span>📄 A4 size</span></div>
-                <button class="btn btn-primary" onclick="scrollToContact('Pencil Portrait')">Request Now</button>
+                <div class="details"><span>📄 A4 size</span></div>
+                <button class="btn btn-primary" onclick="scrollToContact('Simple Sketch')">Request Now</button>
             </div>
             <div class="commission-card featured">
-                <div class="popular-badge">Most Popular</div>
-                <div class="commission-icon">🎨</div>
-                <h3>Color Painting</h3>
-                <p>Vibrant color painting — canvas, wall or any surface</p>
-                <div class="price">Starting ₹1200</div>
-                <div class="details"><span>📅 5–7 days</span><span>🖼️ Any size</span></div>
-                <button class="btn btn-primary" onclick="scrollToContact('Color Painting')">Request Now</button>
+                <div class="commission-icon">🖋️</div>
+                <h3>Detailed Sketch</h3>
+                <p>Deeper shading with extra details, patterns or a background.</p>
+                <div class="price">Starting ₹800</div>
+                <div class="details"><span>📄 A4 size</span></div>
+                <button class="btn btn-primary" onclick="scrollToContact('Detailed Sketch')">Request Now</button>
             </div>
             <div class="commission-card">
-                <div class="commission-icon">🌸</div>
-                <h3>Tissue Art</h3>
-                <p>Unique textured art using tissue — spiritual or custom</p>
-                <div class="price">Starting ₹800</div>
-                <div class="details"><span>📅 4–6 days</span><span>📄 A4 size</span></div>
-                <button class="btn btn-primary" onclick="scrollToContact('Tissue Art')">Request Now</button>
+                <div class="commission-icon">👤</div>
+                <h3>Realistic Portrait</h3>
+                <p>Photo-like pencil portrait with fine detail in skin, hair and eyes.</p>
+                <div class="price">Starting ₹1200</div>
+                <div class="details"><span>📄 A4 size</span></div>
+                <button class="btn btn-primary" onclick="scrollToContact('Realistic Portrait')">Request Now</button>
             </div>
+        </div>
+        <p class="pricing-note">A3 costs about 1.6 times the A4 price, and each extra person adds about 50%. The final price depends on how detailed and realistic you want it. I share the timeline when I confirm your order, because it depends on my schedule.</p>
+    </section>
+
+    <section class="helper-section" id="helper">
+        <div class="section-header">
+            <span class="section-label">✦ Plan Your Piece</span>
+            <h2 class="section-title">Not sure what to ask for?</h2>
+            <p class="section-sub">Describe your idea in your own words. You will get a clear brief and a price estimate.</p>
+        </div>
+        <div class="helper-box">
+            <textarea id="helperIdea" rows="4" maxlength="800" placeholder="Example: a portrait of my parents for their 25th anniversary, from an old photo"></textarea>
+            <button class="btn btn-primary" id="helperBtn">Get my brief and estimate</button>
+            <div class="helper-result" id="helperResult" aria-live="polite"></div>
         </div>
     </section>
 
@@ -187,9 +192,9 @@
                 <input type="tel" id="phoneInput" placeholder="Phone Number (optional)">
                 <select id="typeInput">
                     <option value="">Select Commission Type</option>
-                    <option value="Pencil Portrait">Pencil Portrait</option>
-                    <option value="Color Painting">Color Painting</option>
-                    <option value="Tissue Art">Tissue Art</option>
+                    <option value="Simple Sketch">Simple Sketch</option>
+                    <option value="Detailed Sketch">Detailed Sketch</option>
+                    <option value="Realistic Portrait">Realistic Portrait</option>
                     <option value="Custom Artwork">Custom Artwork</option>
                     <option value="General Inquiry">General Inquiry</option>
                 </select>
@@ -233,5 +238,6 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="ai.js"></script>
 </body>
 </html>
